@@ -12,7 +12,7 @@
 ;; You must not remove this notice, or any other, from this software.
 
 (ns com.konato.ode.tests.test-ode
-	(:use clojure.contrib.test-is)
+	(:use clojure.test)
 	(:use com.konato.ode))
 
 (deftest testkeepdecim
@@ -90,9 +90,9 @@ with the classical rk4 and the rk-fehlbergh method"
 "Test the step response utilitarian function"
 (let [tes #(* 10 (step (:t %)))
      ]
-(is (= 0 (tes {:t -1}))) ; test the step response 
-(is (= 10 (tes {:t 0})))
-(is (= 10 (tes {:t 1})))
+(is (= 0.0 (tes {:t -1}))) ; test the step response 
+(is (= 10.0 (tes {:t 0})))
+(is (= 10.0 (tes {:t 1})))
 ))
 
 (deftest teststate2ode
@@ -105,10 +105,10 @@ with the classical rk4 and the rk-fehlbergh method"
       U [#(* 1 (step (:t %)))]
       res (state2ode A B C D U)
      ]
-(is (= 4 ((:x2 (:dotfps res)){:x3 4 :t 1})))
-(is (= 1 ((:x1 (:dotfps res)){:x2 1 :t 1})))
-(is (= -102 ((:x3 (:dotfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); -24-52-27+1=-102
-(is (= 19   ((:y1 (:outfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); 2+14+3=19
+(is (= 4.0 ((:x2 (:dotfps res)){:x3 4 :t 1})))
+(is (= 1.0 ((:x1 (:dotfps res)){:x2 1 :t 1})))
+(is (= -102.0 ((:x3 (:dotfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); -24-52-27+1=-102
+(is (= 19.0   ((:y1 (:outfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); 2+14+3=19
 ))
 
 (deftest testtransfer2ode
@@ -121,8 +121,8 @@ with the classical rk4 and the rk-fehlbergh method"
      ]
 (is (= 4 ((:x2 (:dotfps res)){:x3 4 :t 1})))
 (is (= 1 ((:x1 (:dotfps res)){:x2 1 :t 1})))
-(is (= -102 ((:x3 (:dotfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); -24-52-27+1=-102
-(is (= 19   ((:y1 (:outfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); 2+14+3=19
+(is (= -102.0 ((:x3 (:dotfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); -24-52-27+1=-102
+(is (= 19.0   ((:y1 (:outfps res)) {:x1 1 :x2 2 :x3 3 :t 1}))); 2+14+3=19
 ))
 
 

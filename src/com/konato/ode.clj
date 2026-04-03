@@ -198,7 +198,7 @@ Map outfps allows selection of outputs, apply formulas."
 "Return prefixed map of none zero factors (xs pre [0.0 -1.0 -2.0]) == {:x2 -1.0, :x3 -2.0}"
 `(let [ xeq1#  (into {} (map (fn [x# y# z#] [(keyword (str x# y#)) z#]) (repeat (count ~s) ~pre) (take (count ~s) (iterate inc 1)) ~s))
    ]
- (into {} (for [[k# m#] xeq1# :when (not= m# 0.0)] [k# m#]))));remove zero factor
+ (into {} (for [[k# m#] xeq1# :when (not (zero? m#))] [k# m#]))));remove zero factor
 ;;(xs "x" [0.0 -1.0 -2.0]) == {:x2 -1.0, :x3 -2.0}
 
 (defmacro toterms [fs ivals]
