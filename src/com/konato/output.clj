@@ -125,21 +125,37 @@
 ;; JSON Export
 ;;
 
+(defn- format-json-string
+  "Escape a string for safe JSON output."
+  [s]
+  (pr-str (str s)))
+
+(defn- format-json-value
+  "Format a value for JSON output."
+  [v]
+  (cond
+    (nil? v) "null"
+    (string? v) (format-json-string v)
+    (keyword? v) (format-json-string (name v))
+    (or (number? v) (true? v) (false? v)) (str v)
+    :else (format-json-string v)))
+
 (defn to-json-string
   "Convert result map to JSON format string"
   [result-map]
   (let [vars (get-all-vars result-map)
         rows (transpose-results result-map vars)
-        json-rows (map #(zipmap (map keyword-to-string vars) %) rows)
-        ; For simplicity, we create a manual JSON output
         entries (str/join ", "
-                  (map-indexed 
-                    (fn [idx row]
-                      (str "{" 
-                        (str/join ", " 
-                          (map (fn [k v] (str "\"" (name k) "\": " (format-csv-value v)))
-                               vars row))
-                        "}"))
+                  (map
+                    (fn [row]
+                      (str "{"
+                           (str/join ", "
+                                     (map (fn [k v]
+                                            (str (format-json-string (name k))
+                                                 ": "
+                                                 (format-json-value v)))
+                                          vars row))
+                           "}"))
                     rows))]
     (str "[" entries "]")))
 
