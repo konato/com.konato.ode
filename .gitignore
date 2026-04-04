@@ -1,0 +1,17 @@
+# Build artifacts
+/target/
+/com.konato.ode.jar
+
+# Leiningen / REPL local files
+/.lein-repl-history
+/.nrepl-port
+/.cpcache/
+/.lein-failures
+
+# Editor / OS noise
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
