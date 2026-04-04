@@ -18,8 +18,9 @@
 ;; Pendulum Example
 ;;
 
-(defn demo-pendulum []
+(defn demo-pendulum
   "Run pendulum simulation and display results with table + export"
+  []
   (println "\n" (apply str (repeat 80 "=")))
   (println "PENDULUM SIMULATION - Classic Nonlinear Oscillator")
   (println (apply str (repeat 80 "=")))
