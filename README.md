@@ -86,6 +86,73 @@ The src/examples directory contains examples to get started:
 
 Tests used by examples in the reference book are in src/com/konato/ode/tests.
 
+## Output Utilities (New!)
+
+The library now includes output utilities for displaying and exporting simulation results in multiple formats.
+
+### Available Output Functions
+
+- `format-table`: Display results as an ASCII table in the REPL with statistics (min, max, mean)
+- `to-csv`: Export results to CSV format for external analysis (Excel, R, Python, etc.)
+- `to-json`: Export results to JSON format
+- `output`: Combined function to use multiple export formats at once
+
+### Usage Examples
+
+Load the output utilities:
+
+```clojure
+(require '[com.konato.output :refer [format-table to-csv to-json output]])
+```
+
+Display results as a table with statistics:
+
+```clojure
+(load-file "src/examples/pendulum.clj")
+(let [result (pendulum)]
+  (format-table result))
+```
+
+Export to CSV:
+
+```clojure
+(to-csv result "my-simulation.csv")
+; or with auto-generated filename (timestamp-based):
+(to-csv result)
+```
+
+Export to JSON:
+
+```clojure
+(to-json result "my-simulation.json")
+```
+
+Use multiple formats at once:
+
+```clojure
+(output result [:csv :table :json] "my-sim")
+; Creates: my-sim.csv, my-sim.json, and displays table in REPL
+```
+
+### Quick Start with Demo
+
+Run all examples with full output (table + CSV/JSON export):
+
+```clojure
+(load-file "src/examples/demo.clj")
+(run-all-demos)           ; Run all examples
+(demo-pendulum)           ; Run just pendulum demo
+(demo-damped-oscillator)  ; Run just damped oscillator
+(demo-integrator)         ; Run just integrator
+(demo-error-study)        ; Run just error study
+```
+
+Each demo displays formatted results and exports to:
+- `pendulum.csv` / `pendulum.json`
+- `damped-oscillator.csv` / `damped-oscillator.json`
+- `integrator.csv` / `integrator.json`  
+- `error-study.csv` / `error-study.json`
+
 ## Running samples
 
 From the project root:
