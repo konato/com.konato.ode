@@ -89,11 +89,17 @@
   [v]
   (if (empty? v)
     {:min nil :max nil :mean nil}
-    (let [sorted (sort v)
-          n (count v)
-          sum (reduce + v)]
-      {:min (first sorted)
-       :max (last sorted)
+    (let [n (count v)
+          first-val (first v)
+          {:keys [min max sum]}
+          (reduce (fn [{:keys [min max sum]} x]
+                    {:min (if (< x min) x min)
+                     :max (if (> x max) x max)
+                     :sum (+ sum x)})
+                  {:min first-val :max first-val :sum first-val}
+                  (rest v))]
+      {:min min
+       :max max
        :mean (/ sum n)})))
 
 ;;
