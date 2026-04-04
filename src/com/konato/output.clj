@@ -182,12 +182,13 @@
    (let [vars (get-all-vars result-map)
          rows (transpose-results result-map vars)
          n (count rows)
+         ellipsis-row (vec (cons "..." (repeat (max 0 (dec (count vars))) "")))
          
          ; Determine which rows to display
          displayed-rows (cond
                           (<= n 20) rows
                           (nil? limit) (concat (take 5 rows) 
-                                               (list "...")
+                                               (list ellipsis-row)
                                                (take 3 (drop (- n 4) rows))
                                                (take-last 5 rows))
                           :else (take limit rows))
